@@ -1,0 +1,56 @@
+# Task Definitions
+# Defines all available fine-tuning tasks
+
+tasks:
+  atlas_search_index:
+    name: "Atlas Search Index Generation"
+    description: "Generate MongoDB Atlas Search index definitions"
+    system_prompt: "You are a helpful coding assistant."
+    dataset_format: "instruction"
+    output_type: "json"
+    evaluation_metrics:
+      - json_validity
+      - field_completeness
+      - syntax_correctness
+      - analyzer_validity
+    datasets_dir: "training_data"
+    benchmarks_dir: "benchmarks"
+
+  atlas_search_query:
+    name: "Atlas Search Query Generation"
+    description: "Generate MongoDB Atlas Search queries ($search operator)"
+    system_prompt: "You are a helpful coding assistant."
+    dataset_format: "instruction"
+    output_type: "json"
+    evaluation_metrics:
+      - json_validity
+      - operator_correctness
+      - query_logic
+      - path_validity
+    datasets_dir: "datasets/atlas_search_queries"
+    benchmarks_dir: "benchmarks"
+
+  mql_query:
+    name: "MongoDB Query Language Generation"
+    description: "Generate MongoDB Query Language (MQL) queries and aggregations"
+    system_prompt: "You are a helpful coding assistant."
+    dataset_format: "instruction"
+    output_type: "code"
+    evaluation_metrics:
+      - syntax_validity
+      - operator_correctness
+      - aggregation_pipeline_validity
+      - query_efficiency
+    datasets_dir: "datasets/mql_queries"
+    benchmarks_dir: "benchmarks"
+
+# Chat template configuration
+chat_template:
+  format: "qwen"  # Qwen's chat template format
+  tokens:
+    system_start: "<|im_start|>system"
+    system_end: "<|im_end|>"
+    user_start: "<|im_start|>user"
+    user_end: "<|im_end|>"
+    assistant_start: "<|im_start|>assistant"
+    assistant_end: "<|im_end|>"

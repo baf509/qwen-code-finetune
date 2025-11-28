@@ -1,0 +1,66 @@
+# Model Registry
+# Defines all available models for fine-tuning
+
+models:
+  qwen2.5-coder-7b:
+    hf_name: "Qwen/Qwen2.5-Coder-7B-Instruct"
+    type: code-specialized
+    params: 7B
+    context_length: 2048
+    description: "Qwen 2.5 Coder 7B - Code-specialized instruction-tuned model"
+    recommended_batch_size: 4
+
+  qwen3-8b:
+    hf_name: "Qwen/Qwen3-8B"
+    type: base
+    params: 8B
+    context_length: 2048
+    description: "Qwen 3 8B - General purpose base model"
+    recommended_batch_size: 4
+
+  qwen2.5-coder-14b:
+    hf_name: "Qwen/Qwen2.5-Coder-14B-Instruct"
+    type: code-specialized
+    params: 14B
+    context_length: 4096
+    description: "Qwen 2.5 Coder 14B - Larger code-specialized model"
+    recommended_batch_size: 2
+
+  qwen2.5-coder-32b:
+    hf_name: "Qwen/Qwen2.5-Coder-32B-Instruct"
+    type: code-specialized
+    params: 32B
+    context_length: 4096
+    description: "Qwen 2.5 Coder 32B - Largest code-specialized model"
+    recommended_batch_size: 1
+
+  deepseek-coder-7b:
+    hf_name: "deepseek-ai/deepseek-coder-7b-instruct-v1.5"
+    type: code-specialized
+    params: 7B
+    context_length: 4096
+    description: "DeepSeek Coder 7B - Alternative code-specialized model"
+    recommended_batch_size: 4
+
+# Default quantization settings
+quantization:
+  default: "4bit"
+  options:
+    - "4bit"
+    - "8bit"
+    - "16bit"
+    - "none"
+
+# LoRA configuration defaults
+lora:
+  r: 16
+  alpha: 16
+  dropout: 0
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"

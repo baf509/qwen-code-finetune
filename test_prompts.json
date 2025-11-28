@@ -1,0 +1,7 @@
+[
+  "Create a search index on the 'products' collection for the 'name' field with default settings.",
+  "How do I create an Atlas Search index for a numeric field called 'price'?",
+  "Explain how to create a compound index mapping for both string and numeric fields.",
+  "Create an index for fuzzy text matching on product descriptions.",
+  "How do I index a date field for range queries in Atlas Search?"
+]

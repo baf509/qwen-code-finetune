@@ -1,0 +1,72 @@
+# Training Profiles
+# Pre-configured training hyperparameters for different scenarios
+
+profiles:
+  quick_test:
+    description: "Quick test run for validation (5-10 minutes)"
+    max_steps: 20
+    batch_size: 2
+    gradient_accumulation_steps: 4
+    learning_rate: 0.0002
+    warmup_steps: 5
+    logging_steps: 1
+    save_steps: 10
+    eval_steps: null
+
+  standard:
+    description: "Standard training profile (30-60 minutes)"
+    max_steps: 500
+    batch_size: 4
+    gradient_accumulation_steps: 4
+    learning_rate: 0.0002
+    warmup_steps: 5
+    logging_steps: 1
+    save_steps: 25
+    eval_steps: null
+
+  extensive:
+    description: "Extensive training for best results (2-4 hours)"
+    max_steps: 2000
+    batch_size: 4
+    gradient_accumulation_steps: 4
+    learning_rate: 0.0001
+    warmup_steps: 100
+    logging_steps: 1
+    save_steps: 50
+    eval_steps: 100
+
+  custom_fast:
+    description: "Fast iteration with larger batch size"
+    max_steps: 300
+    batch_size: 8
+    gradient_accumulation_steps: 2
+    learning_rate: 0.0003
+    warmup_steps: 10
+    logging_steps: 1
+    save_steps: 25
+    eval_steps: null
+
+  production:
+    description: "Production-quality training (4-8 hours)"
+    max_steps: 5000
+    batch_size: 4
+    gradient_accumulation_steps: 4
+    learning_rate: 0.00005
+    warmup_steps: 200
+    logging_steps: 5
+    save_steps: 100
+    eval_steps: 200
+
+# Common training settings
+training:
+  output_dir: "outputs"
+  models_dir: "models"
+  max_seq_length: 2048
+  dtype: null  # Auto-detect (BF16 for Ampere+, FP16 otherwise)
+  load_in_4bit: true
+  optim: "adamw_8bit"
+  weight_decay: 0.01
+  lr_scheduler_type: "linear"
+  seed: 3407
+  save_total_limit: 2
+  packing: false

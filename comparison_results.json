@@ -1,0 +1,44 @@
+{
+  "timestamp": "2025-11-26T20:12:04.976137",
+  "models": [
+    "../models/qwen2.5-coder-7b-lora",
+    "../models/qwen3-8b-lora"
+  ],
+  "comparisons": [
+    {
+      "prompt": "Create a search index on the 'products' collection for the 'name' field with default settings.",
+      "responses": {
+        "qwen2.5-coder-7b-lora": "system\nYou are a helpful coding assistant.\nuser\nCreate a search index on the 'products' collection for the 'name' field with default settings.\nassistant\nHere's the search index definition:\n\n```json\n{\n  \"type\": \"search\",\n  \"mappings\": {\n    \"fields\": {\n      \"name\": {\n        \"type\": \"string\"\n      }\n    }\n  }\n}\n```\n\nThis index maps the `name` field as a string type with default settings.",
+        "qwen3-8b-lora": "system\nYou are a helpful coding assistant.\nuser\nCreate a search index on the 'products' collection for the 'name' field with default settings.\nassistant\nHere's the search index definition:\n\n```json\n{\n  \"type\": \"search\",\n  \"mappings\": {\n    \"fields\": {\n      \"name\": {\n        \"type\": \"string\"\n      }\n    }\n  }\n}\n```\n\nThis index maps the `name` field as a string type, enabling full-text search with the default `lucene.standard` analyzer."
+      }
+    },
+    {
+      "prompt": "How do I create an Atlas Search index for a numeric field called 'price'?",
+      "responses": {
+        "qwen2.5-coder-7b-lora": "system\nYou are a helpful coding assistant.\nuser\nHow do I create an Atlas Search index for a numeric field called 'price'?\nassistant\nHere's the search index definition:\n\n```json\n{\n  \"type\": \"search\",\n  \"mappings\": {\n    \"fields\": {\n      \"price\": {\n        \"type\": \"number\"\n      }\n    }\n  }\n}\n```\n\nThe number type enables range queries (greater than, less than), equality checks, and near queries for the `price` field.",
+        "qwen3-8b-lora": "system\nYou are a helpful coding assistant.\nuser\nHow do I create an Atlas Search index for a numeric field called 'price'?\nassistant\nHere's the search index definition:\n\n```json\n{\n  \"type\": \"search\",\n  \"mappings\": {\n    \"fields\": {\n      \"price\": {\n        \"type\": \"number\"\n      }\n    }\n  }\n}\n```\n\nThe number type enables range queries (greater than, less than), equality checks, and near queries for the `price` field."
+      }
+    },
+    {
+      "prompt": "Explain how to create a compound index mapping for both string and numeric fields.",
+      "responses": {
+        "qwen2.5-coder-7b-lora": "system\nYou are a helpful coding assistant.\nuser\nExplain how to create a compound index mapping for both string and numeric fields.\nassistant\nHere's the search index definition:\n\n```json\n{\n  \"type\": \"search\",\n  \"mappings\": {\n    \"fields\": {\n      \"name\": [\n        {\n          \"type\": \"string\"\n        },\n        {\n          \"type\": \"autocomplete\"\n        }\n      ],\n      \"description\": {\n        \"type\": \"string\"\n      },\n      \"price\": {\n        \"type\": \"number\"\n      },\n      \"rating\": {\n        \"type\": \"number\"\n      },\n      \"category\": {\n        \"type\": \"token\"\n      },\n      \"created_at\": {\n        \"type\": \"date\"\n      },\n      \"in_stock\": {\n        \"type\": \"boolean\"\n      }\n    }\n  }\n}\n```\n\nThis hybrid index combines:\n- String and autocomplete on name\n- Full-text on description\n- Range queries on price and rating\n- Faceting on category\n- Date filtering on created_at\n- Boolean filtering on in_stock\n\nIndexed as multiple fields for comprehensive search capabilities.",
+        "qwen3-8b-lora": "system\nYou are a helpful coding assistant.\nuser\nExplain how to create a compound index mapping for both string and numeric fields.\nassistant\nHere's the search index definition:\n\n```json\n{\n  \"type\": \"search\",\n  \"mappings\": {\n    \"fields\": {\n      \"name\": [\n        {\n          \"type\": \"string\"\n        },\n        {\n          \"type\": \"autocomplete\"\n        }\n      ],\n      \"description\": {\n        \"type\": \"string\"\n      },\n      \"price\": {\n        \"type\": \"number\"\n      },\n      \"category\": {\n        \"type\": \"token\"\n      },\n      \"created_at\": {\n        \"type\": \"date\"\n      }\n    }\n  }\n}\n```\n\nThis compound index combines multiple field types for comprehensive search capabilities."
+      }
+    },
+    {
+      "prompt": "Create an index for fuzzy text matching on product descriptions.",
+      "responses": {
+        "qwen2.5-coder-7b-lora": "system\nYou are a helpful coding assistant.\nuser\nCreate an index for fuzzy text matching on product descriptions.\nassistant\nHere's the search index definition:\n\n```json\n{\n  \"type\": \"search\",\n  \"mappings\": {\n    \"fields\": {\n      \"description\": {\n        \"type\": \"string\",\n        \"analyzer\": \"lucene.english\"\n      }\n    }\n  }\n}\n```\n\nThe `lucene.english` analyzer provides stemming (caring \u2192 care) and stopword removal. This improves search relevance for English content.",
+        "qwen3-8b-lora": "system\nYou are a helpful coding assistant.\nuser\nCreate an index for fuzzy text matching on product descriptions.\nassistant\nHere's the search index definition:\n\n```json\n{\n  \"type\": \"search\",\n  \"mappings\": {\n    \"fields\": {\n      \"description\": {\n        \"type\": \"string\",\n        \"analyzer\": \"lucene.fuzzy\"\n      }\n    }\n  }\n}\n```\n\nThe `lucene.fuzzy` analyzer provides fuzzy search capabilities."
+      }
+    },
+    {
+      "prompt": "How do I index a date field for range queries in Atlas Search?",
+      "responses": {
+        "qwen2.5-coder-7b-lora": "system\nYou are a helpful coding assistant.\nuser\nHow do I index a date field for range queries in Atlas Search?\nassistant\nHere's the search index definition:\n\n```json\n{\n  \"type\": \"search\",\n  \"mappings\": {\n    \"fields\": {\n      \"created_at\": {\n        \"type\": \"date\"\n      }\n    }\n  }\n}\n```\n\nThe date type enables range queries, equality checks, and sorting on the `created_at` field. It supports BSON Date objects and date strings.",
+        "qwen3-8b-lora": "system\nYou are a helpful coding assistant.\nuser\nHow do I index a date field for range queries in Atlas Search?\nassistant\nHere's the search index definition:\n\n```json\n{\n  \"type\": \"search\",\n  \"mappings\": {\n    \"fields\": {\n      \"created_at\": {\n        \"type\": \"date\"\n      }\n    }\n  }\n}\n```\n\nThe date type enables range queries, equality checks, and sorting on the `created_at` field. It supports BSON Date objects and date strings."
+      }
+    }
+  ]
+}

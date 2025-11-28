@@ -1,0 +1,87 @@
+# Evaluation Configuration
+# Defines evaluation metrics and benchmarks
+
+metrics:
+  json_validity:
+    description: "Checks if output is valid JSON"
+    weight: 1.0
+    critical: true
+
+  field_completeness:
+    description: "Measures completeness of required fields"
+    weight: 0.8
+    critical: false
+
+  syntax_correctness:
+    description: "Validates syntax correctness"
+    weight: 1.0
+    critical: true
+
+  analyzer_validity:
+    description: "Checks if analyzers exist in MongoDB Atlas"
+    weight: 0.9
+    critical: true
+
+  operator_correctness:
+    description: "Validates correct usage of operators"
+    weight: 1.0
+    critical: true
+
+  query_logic:
+    description: "Evaluates logical correctness of query"
+    weight: 0.7
+    critical: false
+
+  path_validity:
+    description: "Checks if field paths are valid"
+    weight: 0.8
+    critical: false
+
+  aggregation_pipeline_validity:
+    description: "Validates aggregation pipeline stages"
+    weight: 1.0
+    critical: true
+
+  query_efficiency:
+    description: "Assesses query efficiency and optimization"
+    weight: 0.5
+    critical: false
+
+# Benchmark suites
+benchmarks:
+  atlas_search_index_basic:
+    file: "benchmarks/atlas_search_index_basic.json"
+    description: "Basic Atlas Search index definitions"
+    task: "atlas_search_index"
+
+  atlas_search_index_advanced:
+    file: "benchmarks/atlas_search_index_advanced.json"
+    description: "Advanced Atlas Search with complex mappings"
+    task: "atlas_search_index"
+
+  atlas_search_query_basic:
+    file: "benchmarks/atlas_search_query_basic.json"
+    description: "Basic Atlas Search queries"
+    task: "atlas_search_query"
+
+  mql_query_basic:
+    file: "benchmarks/mql_query_basic.json"
+    description: "Basic MQL find queries"
+    task: "mql_query"
+
+  mql_aggregation:
+    file: "benchmarks/mql_aggregation.json"
+    description: "MQL aggregation pipelines"
+    task: "mql_query"
+
+# Comparison settings
+comparison:
+  default_max_tokens: 512
+  temperature: 0.7
+  top_p: 0.9
+  output_formats:
+    - json
+    - html
+    - markdown
+  include_metrics: true
+  generate_charts: true
