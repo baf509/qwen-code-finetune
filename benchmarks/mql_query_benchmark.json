@@ -1,0 +1,194 @@
+{
+  "name": "MQL Query Benchmark",
+  "description": "Benchmark for evaluating MongoDB Query Language (MQL) query generation",
+  "task": "mql_query",
+  "version": "1.0",
+  "test_cases": [
+    {
+      "name": "Simple Find Query",
+      "input": "Write a MongoDB query to find all documents where the 'status' field equals 'active'.",
+      "expected_output": {
+        "status": "active"
+      }
+    },
+    {
+      "name": "Find with Multiple Conditions",
+      "input": "Write a MongoDB query to find documents where 'age' is greater than 25 and 'city' equals 'New York'.",
+      "expected_output": {
+        "age": {"$gt": 25},
+        "city": "New York"
+      }
+    },
+    {
+      "name": "Simple Aggregation Pipeline",
+      "input": "Write a MongoDB aggregation pipeline to count the number of documents grouped by 'category'.",
+      "expected_output": [
+        {
+          "$group": {
+            "_id": "$category",
+            "count": {"$sum": 1}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Match and Sort Pipeline",
+      "input": "Write a MongoDB aggregation pipeline to find active users and sort them by registration date in descending order.",
+      "expected_output": [
+        {
+          "$match": {
+            "status": "active"
+          }
+        },
+        {
+          "$sort": {
+            "registrationDate": -1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Group with Multiple Accumulators",
+      "input": "Write a MongoDB aggregation pipeline to group orders by 'customerId' and calculate total order amount and order count.",
+      "expected_output": [
+        {
+          "$group": {
+            "_id": "$customerId",
+            "totalAmount": {"$sum": "$amount"},
+            "orderCount": {"$sum": 1}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pipeline with Project",
+      "input": "Write a MongoDB aggregation pipeline to match active products and project only 'name', 'price', and 'category' fields.",
+      "expected_output": [
+        {
+          "$match": {
+            "status": "active"
+          }
+        },
+        {
+          "$project": {
+            "name": 1,
+            "price": 1,
+            "category": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lookup Join",
+      "input": "Write a MongoDB aggregation pipeline to join 'orders' collection with 'customers' collection using 'customerId' field.",
+      "expected_output": [
+        {
+          "$lookup": {
+            "from": "customers",
+            "localField": "customerId",
+            "foreignField": "_id",
+            "as": "customerInfo"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unwind Array",
+      "input": "Write a MongoDB aggregation pipeline to unwind the 'tags' array field.",
+      "expected_output": [
+        {
+          "$unwind": "$tags"
+        }
+      ]
+    },
+    {
+      "name": "Match, Group, Sort Pipeline",
+      "input": "Write a MongoDB aggregation pipeline to find orders from 2024, group by product, sum quantities, and sort by total quantity descending.",
+      "expected_output": [
+        {
+          "$match": {
+            "year": 2024
+          }
+        },
+        {
+          "$group": {
+            "_id": "$product",
+            "totalQuantity": {"$sum": "$quantity"}
+          }
+        },
+        {
+          "$sort": {
+            "totalQuantity": -1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Limit and Skip",
+      "input": "Write a MongoDB aggregation pipeline to sort products by price descending, skip the first 10, and limit to 5 results.",
+      "expected_output": [
+        {
+          "$sort": {
+            "price": -1
+          }
+        },
+        {
+          "$skip": 10
+        },
+        {
+          "$limit": 5
+        }
+      ]
+    },
+    {
+      "name": "Complex Match with OR",
+      "input": "Write a MongoDB query to find documents where 'status' is either 'pending' or 'processing', and 'priority' is 'high'.",
+      "expected_output": {
+        "$and": [
+          {
+            "$or": [
+              {"status": "pending"},
+              {"status": "processing"}
+            ]
+          },
+          {"priority": "high"}
+        ]
+      }
+    },
+    {
+      "name": "Date Range Query",
+      "input": "Write a MongoDB query to find documents where 'createdAt' is between January 1, 2024 and December 31, 2024.",
+      "expected_output": {
+        "createdAt": {
+          "$gte": {"$date": "2024-01-01T00:00:00.000Z"},
+          "$lte": {"$date": "2024-12-31T23:59:59.999Z"}
+        }
+      }
+    },
+    {
+      "name": "AddFields Stage",
+      "input": "Write a MongoDB aggregation pipeline to add a new field 'fullPrice' that is 'price' multiplied by 1.2 (20% markup).",
+      "expected_output": [
+        {
+          "$addFields": {
+            "fullPrice": {"$multiply": ["$price", 1.2]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Array Contains Query",
+      "input": "Write a MongoDB query to find documents where the 'tags' array contains 'mongodb'.",
+      "expected_output": {
+        "tags": "mongodb"
+      }
+    },
+    {
+      "name": "Nested Field Query",
+      "input": "Write a MongoDB query to find documents where 'address.city' equals 'Boston'.",
+      "expected_output": {
+        "address.city": "Boston"
+      }
+    }
+  ]
+}

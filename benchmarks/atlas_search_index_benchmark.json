@@ -1,0 +1,179 @@
+{
+  "name": "Atlas Search Index Benchmark",
+  "description": "Benchmark for evaluating Atlas Search index definition generation",
+  "task": "atlas_search_index",
+  "version": "1.0",
+  "test_cases": [
+    {
+      "name": "Basic Text Search Index",
+      "input": "Create an Atlas Search index for a products collection that enables text search on the 'name' and 'description' fields using the English analyzer.",
+      "expected_output": {
+        "mappings": {
+          "fields": {
+            "name": {
+              "type": "string",
+              "analyzer": "lucene.english"
+            },
+            "description": {
+              "type": "string",
+              "analyzer": "lucene.english"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "E-commerce Search with Facets",
+      "input": "Create an Atlas Search index for an e-commerce site with text search on 'title', numeric facets for 'price' and 'rating', and autocomplete on 'brand'.",
+      "expected_output": {
+        "mappings": {
+          "fields": {
+            "title": {
+              "type": "string",
+              "analyzer": "lucene.standard"
+            },
+            "price": {
+              "type": "numberFacet"
+            },
+            "rating": {
+              "type": "numberFacet"
+            },
+            "brand": {
+              "type": "autocomplete",
+              "analyzer": "lucene.standard"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Blog Posts with Date Filtering",
+      "input": "Create an Atlas Search index for blog posts with text search on 'title' and 'content', date faceting on 'publishedDate', and string faceting on 'category'.",
+      "expected_output": {
+        "mappings": {
+          "fields": {
+            "title": {
+              "type": "string",
+              "analyzer": "lucene.english"
+            },
+            "content": {
+              "type": "string",
+              "analyzer": "lucene.english"
+            },
+            "publishedDate": {
+              "type": "dateFacet"
+            },
+            "category": {
+              "type": "stringFacet"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Nested Document Structure",
+      "input": "Create an Atlas Search index for a users collection with text search on 'username' and nested search on 'profile.bio' and 'profile.interests'.",
+      "expected_output": {
+        "mappings": {
+          "fields": {
+            "username": {
+              "type": "string",
+              "analyzer": "lucene.standard"
+            },
+            "profile": {
+              "type": "document",
+              "fields": {
+                "bio": {
+                  "type": "string",
+                  "analyzer": "lucene.english"
+                },
+                "interests": {
+                  "type": "string",
+                  "analyzer": "lucene.standard"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Geospatial Search",
+      "input": "Create an Atlas Search index for a locations collection with geospatial search on 'coordinates' and text search on 'name' and 'address'.",
+      "expected_output": {
+        "mappings": {
+          "fields": {
+            "coordinates": {
+              "type": "geo"
+            },
+            "name": {
+              "type": "string",
+              "analyzer": "lucene.standard"
+            },
+            "address": {
+              "type": "string",
+              "analyzer": "lucene.standard"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Multi-language Content",
+      "input": "Create an Atlas Search index for a content collection with French analyzer on 'title_fr' and 'content_fr', and German analyzer on 'title_de' and 'content_de'.",
+      "expected_output": {
+        "mappings": {
+          "fields": {
+            "title_fr": {
+              "type": "string",
+              "analyzer": "lucene.french"
+            },
+            "content_fr": {
+              "type": "string",
+              "analyzer": "lucene.french"
+            },
+            "title_de": {
+              "type": "string",
+              "analyzer": "lucene.german"
+            },
+            "content_de": {
+              "type": "string",
+              "analyzer": "lucene.german"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Dynamic Mapping with Specific Fields",
+      "input": "Create an Atlas Search index with dynamic mapping enabled and specific string mapping for 'title' field with English analyzer.",
+      "expected_output": {
+        "mappings": {
+          "dynamic": true,
+          "fields": {
+            "title": {
+              "type": "string",
+              "analyzer": "lucene.english"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Token-based Search",
+      "input": "Create an Atlas Search index for product codes with token-based search on 'sku' and 'barcode' fields.",
+      "expected_output": {
+        "mappings": {
+          "fields": {
+            "sku": {
+              "type": "token"
+            },
+            "barcode": {
+              "type": "token"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

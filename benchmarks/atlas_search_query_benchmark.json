@@ -1,0 +1,169 @@
+{
+  "name": "Atlas Search Query Benchmark",
+  "description": "Benchmark for evaluating Atlas Search query generation",
+  "task": "atlas_search_query",
+  "version": "1.0",
+  "test_cases": [
+    {
+      "name": "Simple Text Search",
+      "input": "Write an Atlas Search query to find documents where the 'title' field contains the word 'MongoDB'.",
+      "expected_output": {
+        "$search": {
+          "text": {
+            "query": "MongoDB",
+            "path": "title"
+          }
+        }
+      }
+    },
+    {
+      "name": "Multi-field Text Search",
+      "input": "Write an Atlas Search query to search for 'database' in both 'title' and 'description' fields.",
+      "expected_output": {
+        "$search": {
+          "text": {
+            "query": "database",
+            "path": ["title", "description"]
+          }
+        }
+      }
+    },
+    {
+      "name": "Compound Query with Must",
+      "input": "Write an Atlas Search query that must match 'MongoDB' in 'title' and must also have 'active' equal to true.",
+      "expected_output": {
+        "$search": {
+          "compound": {
+            "must": [
+              {
+                "text": {
+                  "query": "MongoDB",
+                  "path": "title"
+                }
+              },
+              {
+                "equals": {
+                  "path": "active",
+                  "value": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Compound Query with Should",
+      "input": "Write an Atlas Search query that should match either 'MongoDB' in 'title' or 'database' in 'description'.",
+      "expected_output": {
+        "$search": {
+          "compound": {
+            "should": [
+              {
+                "text": {
+                  "query": "MongoDB",
+                  "path": "title"
+                }
+              },
+              {
+                "text": {
+                  "query": "database",
+                  "path": "description"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Range Query",
+      "input": "Write an Atlas Search query to find documents where 'price' is between 100 and 500.",
+      "expected_output": {
+        "$search": {
+          "range": {
+            "path": "price",
+            "gte": 100,
+            "lte": 500
+          }
+        }
+      }
+    },
+    {
+      "name": "Autocomplete Search",
+      "input": "Write an Atlas Search query for autocomplete on 'productName' field with the query 'lap'.",
+      "expected_output": {
+        "$search": {
+          "autocomplete": {
+            "query": "lap",
+            "path": "productName"
+          }
+        }
+      }
+    },
+    {
+      "name": "Fuzzy Text Search",
+      "input": "Write an Atlas Search query to search for 'MongoDB' in 'title' with fuzzy matching enabled (maxEdits: 1).",
+      "expected_output": {
+        "$search": {
+          "text": {
+            "query": "MongoDB",
+            "path": "title",
+            "fuzzy": {
+              "maxEdits": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Compound with MustNot",
+      "input": "Write an Atlas Search query that matches 'tutorial' in 'title' but must not have 'deprecated' in 'tags'.",
+      "expected_output": {
+        "$search": {
+          "compound": {
+            "must": [
+              {
+                "text": {
+                  "query": "tutorial",
+                  "path": "title"
+                }
+              }
+            ],
+            "mustNot": [
+              {
+                "text": {
+                  "query": "deprecated",
+                  "path": "tags"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Wildcard Search",
+      "input": "Write an Atlas Search query using wildcard to find 'data*' in the 'keywords' field.",
+      "expected_output": {
+        "$search": {
+          "wildcard": {
+            "query": "data*",
+            "path": "keywords"
+          }
+        }
+      }
+    },
+    {
+      "name": "Exists Query",
+      "input": "Write an Atlas Search query to find all documents where the 'email' field exists.",
+      "expected_output": {
+        "$search": {
+          "exists": {
+            "path": "email"
+          }
+        }
+      }
+    }
+  ]
+}
