@@ -54,3 +54,11 @@ Thumbs.db
 # Unsloth compiled cache
 unsloth_compiled_cache/
 scripts/unsloth_compiled_cache/
+
+# IR Benchmarks - Data and Results
+ir_benchmarks/datasets/
+ir_results/
+ir_comparison_results/
+ir_production_results/
+ir_evaluation_results/
+*.zip
