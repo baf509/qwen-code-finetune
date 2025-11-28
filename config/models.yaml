@@ -18,6 +18,22 @@ models:
     description: "Qwen 3 8B - General purpose base model"
     recommended_batch_size: 4
 
+  qwen3-14b:
+    hf_name: "Qwen/Qwen3-14B"
+    type: base
+    params: 14B
+    context_length: 4096
+    description: "Qwen 3 14B - Larger general purpose base model"
+    recommended_batch_size: 2
+
+  qwen3-32b:
+    hf_name: "Qwen/Qwen3-32B"
+    type: base
+    params: 32B
+    context_length: 4096
+    description: "Qwen 3 32B - Largest general purpose base model"
+    recommended_batch_size: 1
+
   qwen2.5-coder-14b:
     hf_name: "Qwen/Qwen2.5-Coder-14B-Instruct"
     type: code-specialized
@@ -32,6 +48,30 @@ models:
     params: 32B
     context_length: 4096
     description: "Qwen 2.5 Coder 32B - Largest code-specialized model"
+    recommended_batch_size: 1
+
+  qwen2.5-7b:
+    hf_name: "Qwen/Qwen2.5-7B-Instruct"
+    type: base
+    params: 7B
+    context_length: 2048
+    description: "Qwen 2.5 7B - General purpose instruction-tuned model"
+    recommended_batch_size: 4
+
+  qwen2.5-14b:
+    hf_name: "Qwen/Qwen2.5-14B-Instruct"
+    type: base
+    params: 14B
+    context_length: 4096
+    description: "Qwen 2.5 14B - Larger general purpose model"
+    recommended_batch_size: 2
+
+  qwen2.5-32b:
+    hf_name: "Qwen/Qwen2.5-32B-Instruct"
+    type: base
+    params: 32B
+    context_length: 4096
+    description: "Qwen 2.5 32B - Largest general purpose model"
     recommended_batch_size: 1
 
   deepseek-coder-7b:
