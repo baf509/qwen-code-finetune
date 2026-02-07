@@ -23,6 +23,8 @@ outputs/
 
 # Training Data (large files)
 training_data/*.json
+training_data/chunks/
+training_data/query_chunks/
 !training_data/example_qa_pairs.json
 
 # Experiments and Reports
@@ -54,6 +56,15 @@ Thumbs.db
 # Unsloth compiled cache
 unsloth_compiled_cache/
 scripts/unsloth_compiled_cache/
+
+# WSL2 Zone.Identifier metadata files
+*:Zone.Identifier
+
+# Claude Code local settings
+.claude/
+
+# Log files directory
+logs/
 
 # IR Benchmarks - Data and Results
 ir_benchmarks/datasets/

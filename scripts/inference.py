@@ -174,8 +174,14 @@ def main():
     """Main function."""
     args = parse_args()
 
-    # Initialize model registry
-    registry = ModelRegistry()
+    # Get project root directory (parent of scripts/)
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    config_dir = os.path.join(project_root, "config")
+
+    # Initialize model registry with correct config path
+    from core.config_loader import ConfigLoader
+    config_loader = ConfigLoader(config_dir=config_dir)
+    registry = ModelRegistry(config_loader=config_loader)
 
     # Handle --list-models
     if args.list_models:

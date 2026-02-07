@@ -60,24 +60,24 @@ def detect_dataset_format(dataset):
     Auto-detect the dataset format by checking column names.
     Returns: 'qa' for question/response, 'instruction' for instruction/input/output
     """
-    columns = dataset.column_names if hasattr(dataset, 'column_names') else dataset[0].keys()
+    # For streaming datasets, take the first example to check format
+    if hasattr(dataset, 'column_names') and dataset.column_names is not None:
+        columns = dataset.column_names
+    else:
+        # For streaming, peek at first example
+        first_example_iter = iter(dataset.take(1))
+        first_example = next(first_example_iter)
+        columns = list(first_example.keys())
 
     if 'question' in columns and 'response' in columns:
         return 'qa'
     elif 'instruction' in columns and 'output' in columns:
         return 'instruction'
     else:
-        # Try to infer from first example
-        first_item = dataset[0] if isinstance(dataset, list) else dataset[0]
-        if 'question' in first_item and 'response' in first_item:
-            return 'qa'
-        elif 'instruction' in first_item and 'output' in first_item:
-            return 'instruction'
-        else:
-            raise ValueError(
-                f"Unknown dataset format. Columns found: {columns}\n"
-                "Expected either 'question'/'response' or 'instruction'/'input'/'output'"
-            )
+        raise ValueError(
+            f"Unknown dataset format. Columns found: {columns}\n"
+            "Expected either 'question'/'response' or 'instruction'/'input'/'output'"
+        )
 
 
 def format_prompt_qa(examples):
@@ -133,13 +133,22 @@ You are a helpful coding assistant.<|im_end|>
     return {"text": texts}
 
 
-def load_local_dataset(file_path):
-    """Load dataset from local JSON file"""
+def load_local_dataset(file_path, streaming=False):
+    """Load dataset from local JSON file
+
+    Args:
+        file_path: Path to JSON file
+        streaming: If True, load dataset in streaming mode (memory efficient for large files)
+    """
     if not os.path.exists(file_path):
         raise FileNotFoundError(f"Data file not found: {file_path}")
 
     print(f"Loading dataset from local file: {file_path}")
-    dataset = load_dataset('json', data_files=file_path, split='train')
+    if streaming:
+        print("Using streaming mode (memory efficient for large datasets)")
+        dataset = load_dataset('json', data_files=file_path, split='train', streaming=True)
+    else:
+        dataset = load_dataset('json', data_files=file_path, split='train')
     return dataset
 
 
@@ -196,6 +205,11 @@ def parse_args():
         type=str,
         default=None,
         help='Custom name for output model directory (default: auto-generated based on model name)'
+    )
+    parser.add_argument(
+        '--streaming',
+        action='store_true',
+        help='Use streaming mode for large datasets (memory efficient, loads data on-the-fly)'
     )
     return parser.parse_args()
 
@@ -268,11 +282,11 @@ def main():
     # Determine data source
     if args.data_file:
         # Load from local JSON file
-        dataset = load_local_dataset(args.data_file)
+        dataset = load_local_dataset(args.data_file, streaming=args.streaming)
         print(f"Loaded from file: {args.data_file}")
     elif LOCAL_DATA_FILE:
         # Use configured local file
-        dataset = load_local_dataset(LOCAL_DATA_FILE)
+        dataset = load_local_dataset(LOCAL_DATA_FILE, streaming=args.streaming)
         print(f"Loaded from file: {LOCAL_DATA_FILE}")
     else:
         # Load from HuggingFace
@@ -280,9 +294,12 @@ def main():
         dataset_split = args.split if args.split else DATASET_SPLIT
         print(f"Dataset: {dataset_name}")
         print(f"Split: {dataset_split}")
-        dataset = load_dataset(dataset_name, split=dataset_split)
+        dataset = load_dataset(dataset_name, split=dataset_split, streaming=args.streaming)
 
-    print(f"Dataset size: {len(dataset)} examples")
+    if args.streaming:
+        print(f"Dataset: Streaming mode (size unknown until iteration)")
+    else:
+        print(f"Dataset size: {len(dataset)} examples")
 
     # Auto-detect format and choose formatter
     dataset_format = detect_dataset_format(dataset)
@@ -297,14 +314,27 @@ def main():
 
     # Format the dataset
     print("Formatting dataset...")
+    if hasattr(dataset, 'column_names') and dataset.column_names is not None:
+        remove_cols = list(dataset.column_names)
+    else:
+        # For streaming, get columns from first example
+        first_ex_iter = iter(dataset.take(1))
+        first_ex = next(first_ex_iter)
+        remove_cols = list(first_ex.keys())
+
     dataset = dataset.map(
         format_function,
         batched=True,
-        remove_columns=dataset.column_names
+        remove_columns=remove_cols
     )
 
     print("Dataset prepared successfully!")
-    print(f"Sample formatted text:\n{dataset[0]['text'][:500]}...\n")
+    if not args.streaming:
+        print(f"Sample formatted text:\n{dataset[0]['text'][:500]}...\n")
+    else:
+        # For streaming, peek at first example
+        first_formatted = next(iter(dataset.take(1)))
+        print(f"Sample formatted text:\n{first_formatted['text'][:500]}...\n")
 
     # ========================================================================
     # Step 4: Configure Training
